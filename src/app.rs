@@ -1,5 +1,5 @@
-use crate::cli::{Cli, RootCmd};
-use crate::conf::Conf;
+use crate::cli::{Cli, InitCmd, RootCmd};
+use crate::conf::{CONFIG_FILENAME, CONTENT_DIRNAME, Conf, OUTPUT_DIRNAME};
 use anyhow::Result;
 use std::path::{Path, PathBuf};
 
@@ -14,15 +14,43 @@ impl App {
     }
 
     /// Run the CLI command
-    pub fn run(&self, cli: &Cli) -> Result<()> {
+    pub fn run(&self, cli: Cli) -> Result<()> {
         match cli.cmd {
-            RootCmd::Init(_) => self.run_init(),
+            RootCmd::Init(cmd) => self.run_init(&cmd),
             RootCmd::Check(_) => todo!(),
             RootCmd::Compile(_) => todo!(),
         }
     }
 
-    fn run_init(&self) -> Result<()> {
+    fn run_init(&self, cmd: &InitCmd) -> Result<()> {
+        // Initialize a config file
+        let conf = Conf::default();
+
+        // Format some paths
+        let path_conf = self.root.join(CONFIG_FILENAME);
+        let path_content = self.root.join(CONTENT_DIRNAME);
+        let path_output = self.root.join(OUTPUT_DIRNAME);
+        let _gitignore = self.root.join(".gitignore");
+
+        // Does any of it already exist? (Without force)
+        if path_conf.exists() {
+            if !cmd.force {
+                return Err(anyhow::anyhow!("Config file already exists"));
+            }
+        }
+        if path_content.exists() {
+            if !cmd.force {
+                return Err(anyhow::anyhow!("Content directory already exists"));
+            }
+        }
+        if path_output.exists() {
+            if !cmd.force {
+                return Err(anyhow::anyhow!("Config file already exists"));
+            }
+        }
+
+        //
+
         Ok(())
     }
 

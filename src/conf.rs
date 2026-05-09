@@ -1,9 +1,10 @@
-use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 /// Expected filename of the config
 pub const CONFIG_FILENAME: &str = "contented.yaml";
+pub const CONTENT_DIRNAME: &str = "content";
+pub const OUTPUT_DIRNAME: &str = ".contentd";
 
 /// The CLI's current config file version
 pub const CURRENT_CONFIG_VERSION: &str = "v0.1";

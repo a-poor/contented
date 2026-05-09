@@ -25,6 +25,11 @@ pub enum RootCmd {
 /// Initialize contented
 #[derive(Debug, Args)]
 pub struct InitCmd {
+    /// Overwrite if content already exists
+    #[clap(short, long, action)]
+    pub force: bool,
+
+    /// Don't add output directory to .gitignore
     #[clap(long, action)]
     pub skip_gitignore: bool,
 }

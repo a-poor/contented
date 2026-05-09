@@ -1,3 +1,5 @@
+use std::env;
+
 use anyhow::Result;
 use clap::Parser;
 
@@ -8,12 +10,17 @@ fn main() -> Result<()> {
     // Parse the command line arguments
     let cli = Cli::parse();
 
-    // Create the app (which will run the command)
     //
-    // Note: Maybe configured by the CLI, too?
-    let app = App::new();
+    let root_dir = match cli.root_dir {
+        Some(ref p) => p.clone(),
+        None => env::current_dir()?,
+    };
+
+    // Create the app (which will run the command)
+    let app = App::new(&root_dir);
 
     // Run it!
-    app.run(&cli)?;
+    app.run(cli)?;
+
     Ok(())
 }
